@@ -225,7 +225,6 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
           <select id="strategy" required>
             <option value="PW">Put Wall</option>
                         <option value="CW">Call Wall</option>
-            <option value="DIS">Discrecional</option>
             <option value="NGX">Net gex fondeo NQ</option>
             <option value="BPW">Barrido put wall</option>
           </select>
@@ -280,17 +279,6 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
           <div><small>Ganadoras / Perdedoras / BE</small><strong id="cwRecord">0 / 0 / 0</strong></div>
           <div><small>Promedio por operación</small><strong id="cwAvg">$0.00</strong></div>
           <div><small>Drawdown máximo</small><strong id="cwDd">$0.00</strong></div>
-        </div>
-      </div>
-      <div class="strategy-card discretional">
-        <div class="strategy-title">DISCRECIONAL</div>
-        <div class="strategy-stats">
-          <div><small>Operaciones</small><strong id="disTotal">0</strong></div>
-          <div><small>Win rate</small><strong id="disRate">—</strong></div>
-          <div><small>Balance neto</small><strong id="disNet">$0.00</strong></div>
-          <div><small>Ganadoras / Perdedoras / BE</small><strong id="disRecord">0 / 0 / 0</strong></div>
-          <div><small>Promedio por operación</small><strong id="disAvg">$0.00</strong></div>
-          <div><small>Drawdown máximo</small><strong id="disDd">$0.00</strong></div>
         </div>
       </div>
       <div class="strategy-card netgex">
@@ -713,7 +701,6 @@ function renderStats(){
   const strategyStats=[
     {key:"PW",prefix:"pw"},
     {key:"CW",prefix:"cw"},
-    {key:"DIS",prefix:"dis"},
     {key:"NGX",prefix:"ngx"},
     {key:"BPW",prefix:"bpw"}
   ];
@@ -781,7 +768,7 @@ function renderVolatility(){
     {label:"Media · "+low.toFixed(2)+"–"+high.toFixed(2)+"%",test:v=>v>=low&&v<high},
     {label:"Alta · ≥ "+high.toFixed(2)+"%",test:v=>v>=high}
   ];
-  const keys=["PW","CW","DIS","NGX","BPW"].filter(k=>(k!=="DIS"&&k!=="NGX"&&k!=="BPW")||trades.some(t=>t.strategy===k));
+  const keys=["PW","CW","NGX","BPW"].filter(k=>(k!=="NGX"&&k!=="BPW")||trades.some(t=>t.strategy===k));
 
   box.innerHTML=keys.map(key=>{
     const list=trades.filter(t=>t.strategy===key).map(t=>({...t,atr:atrBefore(t.date)}));
