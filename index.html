@@ -213,7 +213,7 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
 
   <div class="panel">
     <h2>Registro de operaciones</h2>
-    <p class="note">Registra cada operación de Put Wall, Call Wall o Discrecional. Introduce el importe sin signo negativo cuando sea un SL: el sistema lo convertirá automáticamente.</p>
+    <p class="note">Registra cada operación. Introduce el importe sin signo negativo cuando sea un SL: el sistema lo convertirá automáticamente.</p>
     <form id="tradeForm">
       <div class="form-grid">
         <div class="field">
@@ -223,9 +223,7 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
         <div class="field">
           <label for="strategy">Estrategia</label>
           <select id="strategy" required>
-            <option value="PW">Put Wall</option>
-                        <option value="CW">Call Wall</option>
-            <option value="NGX">Net gex fondeo NQ</option>
+                                                <option value="NGX">Net gex fondeo NQ</option>
             <option value="BPW">Barrido put wall</option>
           </select>
         </div>
@@ -259,28 +257,6 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
     <p class="note">Cada estrategia se lleva en una cuenta separada.</p>
 
     <div class="strategy-grid">
-      <div class="strategy-card put-wall">
-        <div class="strategy-title">PUT WALL</div>
-        <div class="strategy-stats">
-          <div><small>Operaciones</small><strong id="pwTotal">0</strong></div>
-          <div><small>Win rate</small><strong id="pwRate">—</strong></div>
-          <div><small>Balance neto</small><strong id="pwNet">$0.00</strong></div>
-          <div><small>Ganadoras / Perdedoras / BE</small><strong id="pwRecord">0 / 0 / 0</strong></div>
-          <div><small>Promedio por operación</small><strong id="pwAvg">$0.00</strong></div>
-          <div><small>Drawdown máximo</small><strong id="pwDd">$0.00</strong></div>
-        </div>
-      </div>
-      <div class="strategy-card call-wall">
-        <div class="strategy-title">CALL WALL</div>
-        <div class="strategy-stats">
-          <div><small>Operaciones</small><strong id="cwTotal">0</strong></div>
-          <div><small>Win rate</small><strong id="cwRate">—</strong></div>
-          <div><small>Balance neto</small><strong id="cwNet">$0.00</strong></div>
-          <div><small>Ganadoras / Perdedoras / BE</small><strong id="cwRecord">0 / 0 / 0</strong></div>
-          <div><small>Promedio por operación</small><strong id="cwAvg">$0.00</strong></div>
-          <div><small>Drawdown máximo</small><strong id="cwDd">$0.00</strong></div>
-        </div>
-      </div>
       <div class="strategy-card netgex">
         <div class="strategy-title">NET GEX FONDEO NQ</div>
         <div class="strategy-stats">
@@ -699,9 +675,7 @@ function setMoneyClass(element,value){
 
 function renderStats(){
   const strategyStats=[
-    {key:"PW",prefix:"pw"},
-    {key:"CW",prefix:"cw"},
-    {key:"NGX",prefix:"ngx"},
+            {key:"NGX",prefix:"ngx"},
     {key:"BPW",prefix:"bpw"}
   ];
 
@@ -768,7 +742,7 @@ function renderVolatility(){
     {label:"Media · "+low.toFixed(2)+"–"+high.toFixed(2)+"%",test:v=>v>=low&&v<high},
     {label:"Alta · ≥ "+high.toFixed(2)+"%",test:v=>v>=high}
   ];
-  const keys=["PW","CW","NGX","BPW"].filter(k=>(k!=="NGX"&&k!=="BPW")||trades.some(t=>t.strategy===k));
+  const keys=["NGX","BPW"].filter(k=>(k!=="NGX"&&k!=="BPW")||trades.some(t=>t.strategy===k));
 
   box.innerHTML=keys.map(key=>{
     const list=trades.filter(t=>t.strategy===key).map(t=>({...t,atr:atrBefore(t.date)}));
