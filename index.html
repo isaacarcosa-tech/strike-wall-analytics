@@ -97,10 +97,6 @@ canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
   background:#1F4A4A;
   border-color:#2F7F7A;
 }
-.strategy-card.londres{
-  background:#2B3566;
-  border-color:#4A5AA8;
-}
 .strategy-card .strategy-title{
   color:#ffffff;
   font-weight:800;
@@ -144,7 +140,6 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
 .strategy-label.discretional{color:#bba9e8}
 .strategy-label.netgex{color:#f2bd55}
 .strategy-label.barrido{color:#5fe0d6}
-.strategy-label.londres{color:#9fb0ff}
 .backup-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
 .vol-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:6px 0 4px}
 .vol-controls input{width:110px}
@@ -230,7 +225,6 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
           <select id="strategy" required>
                                                 <option value="NGX">Net gex fondeo NQ</option>
             <option value="BPW">Barrido put wall</option>
-            <option value="LFV">Londres FVG</option>
           </select>
         </div>
         <div class="field">
@@ -283,17 +277,6 @@ th{position:sticky;top:0;background:#172335;color:var(--muted);z-index:1}
           <div><small>Ganadoras / Perdedoras / BE</small><strong id="bpwRecord">0 / 0 / 0</strong></div>
           <div><small>Promedio por operación</small><strong id="bpwAvg">$0.00</strong></div>
           <div><small>Drawdown máximo</small><strong id="bpwDd">$0.00</strong></div>
-        </div>
-      </div>
-      <div class="strategy-card londres">
-        <div class="strategy-title">LONDRES FVG</div>
-        <div class="strategy-stats">
-          <div><small>Operaciones</small><strong id="lfvTotal">0</strong></div>
-          <div><small>Win rate</small><strong id="lfvRate">—</strong></div>
-          <div><small>Balance neto</small><strong id="lfvNet">$0.00</strong></div>
-          <div><small>Ganadoras / Perdedoras / BE</small><strong id="lfvRecord">0 / 0 / 0</strong></div>
-          <div><small>Promedio por operación</small><strong id="lfvAvg">$0.00</strong></div>
-          <div><small>Drawdown máximo</small><strong id="lfvDd">$0.00</strong></div>
         </div>
       </div>
     </div>
@@ -609,7 +592,7 @@ function loadTrades(){
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
     trades=Array.isArray(saved)?saved.filter(t=>
       t&&typeof t.id==="string"&&
-      ["PW","CW","DIS","NGX","BPW","LFV"].includes(t.strategy)&&
+      ["PW","CW","DIS","NGX","BPW"].includes(t.strategy)&&
       ["TP","SL","BE"].includes(t.result)&&
       Number.isFinite(Number(t.pnl))
     ).map(t=>({
@@ -681,8 +664,7 @@ function setMoneyClass(element,value){
 function renderStats(){
   const strategyStats=[
             {key:"NGX",prefix:"ngx"},
-    {key:"BPW",prefix:"bpw"},
-    {key:"LFV",prefix:"lfv"}
+    {key:"BPW",prefix:"bpw"}
   ];
 
   strategyStats.forEach(({key,prefix})=>{
@@ -704,7 +686,6 @@ function strategyName(strategy){
   if(strategy==="CW")return "Call Wall";
   if(strategy==="NGX")return "Net gex fondeo NQ";
   if(strategy==="BPW")return "Barrido put wall";
-  if(strategy==="LFV")return "Londres FVG";
   return "Discrecional";
 }
 
@@ -713,7 +694,6 @@ function strategyClass(strategy){
   if(strategy==="CW")return "call-wall";
   if(strategy==="NGX")return "netgex";
   if(strategy==="BPW")return "barrido";
-  if(strategy==="LFV")return "londres";
   return "discretional";
 }
 
@@ -750,7 +730,7 @@ function renderVolatility(){
     {label:"Media · "+low.toFixed(2)+"–"+high.toFixed(2)+"%",test:v=>v>=low&&v<high},
     {label:"Alta · ≥ "+high.toFixed(2)+"%",test:v=>v>=high}
   ];
-  const keys=["NGX","BPW","LFV"].filter(k=>(k!=="NGX"&&k!=="BPW"&&k!=="LFV")||trades.some(t=>t.strategy===k));
+  const keys=["NGX","BPW"].filter(k=>(k!=="NGX"&&k!=="BPW")||trades.some(t=>t.strategy===k));
 
   box.innerHTML=keys.map(key=>{
     const list=trades.filter(t=>t.strategy===key).map(t=>({...t,atr:atrBefore(t.date)}));
@@ -781,7 +761,7 @@ function renderTrades(){
     box.innerHTML='<div class="empty">Todavía no hay operaciones registradas.</div>';
     renderStats();renderVolatility();return;
   }
-  const order=["NGX","BPW","LFV"];
+  const order=["NGX","BPW"];
   const keys=[...new Set(trades.map(t=>t.strategy))].sort((x,y)=>{const ix=order.indexOf(x),iy=order.indexOf(y);return (ix<0?99:ix)-(iy<0?99:iy)});
   box.innerHTML=keys.map(k=>{
     const list=trades.filter(t=>t.strategy===k).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
@@ -908,7 +888,7 @@ $("importFile").addEventListener("change",async event=>{
       };
     }).filter(t=>
       /^\d{4}-\d{2}-\d{2}$/.test(t.date)&&
-      ["PW","CW","DIS","NGX","BPW","LFV"].includes(t.strategy)&&
+      ["PW","CW","DIS","NGX","BPW"].includes(t.strategy)&&
       ["TP","SL","BE"].includes(t.result)&&
       Number.isFinite(t.pnl)&&
       (t.result!=="TP"||t.pnl>0)&&
